@@ -53,10 +53,10 @@ class SaleOrder(models.Model):
         # We use a dictionary so we can compare taxes even if they are composed.
         tax_reward_map = {}
         for reward_line in reward_lines:
-            tax_reward_map.setdefault(reward_line.tax_id, self.env["sale.order.line"])
-            tax_reward_map[reward_line.tax_id] |= reward_line
+            tax_reward_map.setdefault(reward_line.tax_ids, self.env["sale.order.line"])
+            tax_reward_map[reward_line.tax_ids] |= reward_line
         for tax, tax_reward_lines in tax_reward_map.items():
-            lines.filtered(lambda x, tax_data=tax: x.tax_id == tax_data).write(
+            lines.filtered(lambda x, tax_data=tax: x.tax_ids == tax_data).write(
                 {"reward_line_ids": [(4, rl.id) for rl in tax_reward_lines]}
             )
 

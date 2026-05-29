@@ -73,18 +73,18 @@ class TestSaleCouponCriteriaMultiProduct(TransactionCase):
         with sale_form.order_line.new() as line_form:
             line_form.product_id = cls.product_a
             line_form.product_uom_qty = 1
-            line_form.tax_id.clear()
-            line_form.tax_id.add(cls.tax_1)
+            line_form.tax_ids.clear()
+            line_form.tax_ids.add(cls.tax_1)
         with sale_form.order_line.new() as line_form:
             line_form.product_id = cls.product_b
             line_form.product_uom_qty = 1
-            line_form.tax_id.clear()
+            line_form.tax_ids.clear()
             line_form.tax_id.add(cls.tax_1)
         with sale_form.order_line.new() as line_form:
             line_form.product_id = cls.product_c
             line_form.product_uom_qty = 1
-            line_form.tax_id.clear()
-            line_form.tax_id.add(cls.tax_2)
+            line_form.tax_ids.clear()
+            line_form.tax_ids.add(cls.tax_2)
         cls.sale = sale_form.save()
         cls.sale._update_programs_and_rewards()
         cls.wizard = (
@@ -102,10 +102,10 @@ class TestSaleCouponCriteriaMultiProduct(TransactionCase):
         self.wizard.action_apply()
         lines = self.sale.order_line
         discount_line_1 = lines.filtered(
-            lambda x: x.is_reward_line and x.tax_id == self.tax_1
+            lambda x: x.is_reward_line and x.tax_ids == self.tax_1
         )
         discount_line_2 = lines.filtered(
-            lambda x: x.is_reward_line and x.tax_id == self.tax_2
+            lambda x: x.is_reward_line and x.tax_ids == self.tax_2
         )
         line_a = lines.filtered(lambda x: x.product_id == self.product_a)
         line_b = lines.filtered(lambda x: x.product_id == self.product_b)
@@ -142,10 +142,10 @@ class TestSaleCouponCriteriaMultiProduct(TransactionCase):
         self.wizard.action_apply()
         lines = self.sale.order_line
         discount_line_1 = lines.filtered(
-            lambda x: x.is_reward_line and x.tax_id == self.tax_1
+            lambda x: x.is_reward_line and x.tax_ids == self.tax_1
         )
         discount_line_2 = lines.filtered(
-            lambda x: x.is_reward_line and x.tax_id == self.tax_2
+            lambda x: x.is_reward_line and x.tax_ids == self.tax_2
         )
         line_a = lines.filtered(lambda x: x.product_id == self.product_a)
         line_b = lines.filtered(lambda x: x.product_id == self.product_b)
@@ -155,7 +155,7 @@ class TestSaleCouponCriteriaMultiProduct(TransactionCase):
         self.assertFalse(line_a.reward_line_ids)
         self.assertFalse(line_c.reward_line_ids)
         discount_line_2 = self.sale.order_line.filtered(
-            lambda x: x.is_reward_line and x.tax_id == self.tax_2
+            lambda x: x.is_reward_line and x.tax_ids == self.tax_2
         )
         self.assertFalse(discount_line_2, "There shouldn't be a reward for tax 2")
 
